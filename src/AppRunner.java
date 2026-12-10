@@ -24,7 +24,7 @@ public class AppRunner {
                 new Mars(ActionLetter.F, 80),
                 new Pistachios(ActionLetter.G, 130)
         });
-        moneyReceiver = new CoinReceiver(100);
+        moneyReceiver = selectMoneyReceiver();
     }
 
     public static void run() {
@@ -103,6 +103,23 @@ public class AppRunner {
         }
     }
 
+
+    private MoneyReceiver selectMoneyReceiver() {
+        print("Выберите способ оплаты:");
+        print("1 - Монеты");
+        print("2 - Банковская карта");
+
+        String choice = fromConsole();
+
+        if ("1".equals(choice)) {
+            return new CoinReceiver(100);
+        } else if ("2".equals(choice)) {
+            return new CardReceiver();
+        } else {
+            print("Неверный выбор!");
+            return selectMoneyReceiver();
+        }
+    }
 
     private void showActions(UniversalArray<Product> products) {
         for (int i = 0; i < products.size(); i++) {
