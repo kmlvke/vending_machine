@@ -1,0 +1,30 @@
+git clone https://github.com/kmlvke/vending_machine.git
+
+git fetch origin
+
+git switch -c home_work_25
+
+git add src/model/MoneyReceiver.java
+git commit -m "Add money receiver interface"
+
+git add src/model/CoinReceiver.java
+git commit -m "Implement coin receiver"
+
+git add src/AppRunner.java
+git commit -m "Refactor vending machine payment handling"
+
+git add src/model/CardReceiver.java
+git commit -m "Implement card receiver"
+
+git add src/AppRunner.java
+git commit -m "Add payment method selection"
+
+git add commands.txt
+git commit -m "Add git commands documentation"
+
+git push -u origin home_work_25
+
+git switch master
+git pull origin master
+git merge home_work_25
+git push origin master
